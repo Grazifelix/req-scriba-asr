@@ -1,0 +1,8 @@
+# Servidor de transcrição para a máquina com GPU (não é dependência do ReqScriba).
+faster-whisper>=1.0
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+# Bibliotecas CUDA usadas pelo CTranslate2, instaladas via pip (sem root). Veja LD_LIBRARY_PATH no README.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

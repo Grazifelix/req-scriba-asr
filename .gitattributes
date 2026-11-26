@@ -1,0 +1,2 @@
+# start.sh roda no Linux: sempre LF, mesmo se o commit for feito no Windows
+*.sh text eol=lf
