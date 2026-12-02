@@ -34,7 +34,7 @@ python3 -m venv --help > /dev/null && echo "venv ok"
 git --version
 ```
 
-O `large-v3` em `float16` usa cerca de 4 GB de VRAM. Confira no `nvidia-smi`, com o Scout carregado, se sobra esse espaço em alguma GPU.
+O `large-v3` em `float16` usa cerca de 4 GB de VRAM. Confira no `nvidia-smi`, com o Qwen carregado, se sobra esse espaço em alguma GPU.
 
 Sem o módulo `venv` (comum quando falta o pacote `python3-venv` e não há root), use o [uv](https://docs.astral.sh/uv/), que roda no espaço do usuário. Baixe o binário da página de releases (`uv-x86_64-unknown-linux-gnu.tar.gz`), extraia em `~/.local/bin` e, no passo 3, troque os comandos por `uv venv .venv` e `uv pip install -r requirements.txt`.
 
@@ -128,6 +128,6 @@ No Windows: `.venv\Scripts\python.exe -m pytest -q`.
 
 - **`libcudnn_ops.so.9` ou `libcublas.so.12` não encontrada:** o servidor foi iniciado sem o `LD_LIBRARY_PATH` do `start.sh`. Suba sempre pelo script.
 - **`start.sh: /bin/bash^M: bad interpreter`:** o arquivo foi salvo com quebras de linha do Windows. O `.gitattributes` evita isso no clone; se acontecer, rode `sed -i 's/\r$//' start.sh`.
-- **`CUDA out of memory`:** a GPU está cheia (o Scout ocupa muito). Use outra GPU (`CUDA_VISIBLE_DEVICES`), o `large-v3-turbo` ou `ASR_COMPUTE_TYPE=int8_float16`.
+- **`CUDA out of memory`:** a GPU está cheia (o Qwen ocupa muito). Use outra GPU (`CUDA_VISIBLE_DEVICES`), o `large-v3-turbo` ou `ASR_COMPUTE_TYPE=int8_float16`.
 - **A transcrição de áudios longos estoura o tempo:** aumente `REQSCRIBA_TRANSCRIPTION_TIMEOUT` no ReqScriba (segundos; padrão 1800).
 - **Excluir o áudio no ReqScriba durante a transcrição:** o servidor termina o trabalho, e o ReqScriba descarta o resultado ao receber a resposta.
